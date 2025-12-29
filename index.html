@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>废土摸鱼公司：最后的KPI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'DotGothic16', sans-serif;
+        background-color: #2e2e2e;
+        color: #e2e8f0;
+        image-rendering: pixelated;
+        overflow: hidden; /* Prevent body scroll, handle inside app */
+        touch-action: manipulation; /* Improve touch response */
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      /* Retro Scrollbar - Thinner for mobile */
+      ::-webkit-scrollbar {
+        width: 4px;
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #555;
+        border-radius: 2px;
+      }
+
+      /* Pixel Art Helpers */
+      .pixel-border {
+        box-shadow: 
+          -2px 0 0 0 black,
+          2px 0 0 0 black,
+          0 -2px 0 0 black,
+          0 2px 0 0 black;
+        margin: 2px;
+      }
+      
+      .retro-shadow {
+        box-shadow: 2px 2px 0px 0px rgba(0,0,0,0.5);
+      }
+      
+      .text-shadow-retro {
+        text-shadow: 2px 2px 0 #000;
+      }
+
+      /* iOS Safe Area Utilities */
+      .safe-top {
+        padding-top: env(safe-area-inset-top);
+      }
+      .safe-bottom {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      
+      .scanline {
+        background: linear-gradient(
+          to bottom,
+          rgba(255,255,255,0),
+          rgba(255,255,255,0) 50%,
+          rgba(0,0,0,0.1) 50%,
+          rgba(0,0,0,0.1)
+        );
+        background-size: 100% 3px;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        pointer-events: none;
+        z-index: 9999;
+      }
+      
+      /* CRT Flicker Animation */
+      @keyframes flicker {
+        0% { opacity: 0.97; }
+        5% { opacity: 0.95; }
+        10% { opacity: 0.9; }
+        15% { opacity: 0.95; }
+        100% { opacity: 0.97; }
+      }
+      .crt-flicker {
+        animation: flicker 0.15s infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <div class="scanline"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
